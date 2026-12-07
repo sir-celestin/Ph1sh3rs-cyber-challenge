@@ -1,0 +1,386 @@
+{
+  "name": "SANReN 2026 Universal Interactive Toolkit",
+  "version": "1.0",
+  "categories": [
+    {
+      "folder": "01_Cryptography",
+      "name": "Cryptography",
+      "note": "Try encoding triage, then XOR analysis, then hash identification. RSA helper is for challenge-supplied weak parameters, NOT modern RSA breaking.",
+      "scripts": [
+        {
+          "file": "encoding_triage.py",
+          "description": "Offline, bounded exploratory decoding of common CTF text encodings.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "hash_analyzer.py",
+          "description": "Offline, interactive hash identifier and *candidate* matcher for authorised CTF labs.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "leaked_phi.py",
+          "description": "Recover textbook RSA primes from a disclosed Euler totient phi(n).",
+          "interactive": false,
+          "noargs": false
+        },
+        {
+          "file": "rsa_hex_helper.py",
+          "description": "CTF crypto utilities: safely decode hex text and calculate textbook RSA numbers.",
+          "interactive": false,
+          "noargs": false
+        },
+        {
+          "file": "rsa_workbench.py",
+          "description": "Interactive educational textbook RSA and known phi helper; no dependency beyond Python.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "xor_analyzer.py",
+          "description": "Offline CTF XOR helper. Supports single-byte ranking or a supplied repeating key.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "02_Steganography",
+      "name": "Steganography",
+      "note": "For images: stego_triage.py, then image_channels.py or msb_extract.py. For sound: wav_triage.py, audio_workbench.py. BMP repair always creates a COPY.",
+      "scripts": [
+        {
+          "file": "audio_workbench.py",
+          "description": "Ask for an audio file and optionally create a spectrogram PNG or WAV via ffmpeg.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "bmp_check_repair.py",
+          "description": "SANReN CTF helper: inspect and optionally repair a simple 24-bit BMP.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "image_channels.py",
+          "description": "Export individual RGB channels and basic least-significant-bit visualizations from a local image.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "msb_extract.py",
+          "description": "Extract true pixel bit planes from local RGB CTF images (PNG/BMP recommended).",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "stego_triage.py",
+          "description": "Read-only local stego/file triage. No extraction, execution or network calls.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "wav_triage.py",
+          "description": "Read-only WAV/RIFF inspection: channels, duration, unusual chunks and trailing bytes.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "03_API_Security",
+      "name": "API Security",
+      "note": "For pasted responses: api_response_inspector.py. For a single authorized endpoint: api_auth_matrix.py. Never use production credentials or scan arbitrary IDs.",
+      "scripts": [
+        {
+          "file": "api_auth_matrix.py",
+          "description": "Compare one fixed HTTP GET endpoint with no token, token A and token B.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "api_response_inspector.py",
+          "description": "Offline inspection of pasted API JSON, raw HTTP responses and JWTs.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "04_Web_Exploitation",
+      "name": "Web Exploitation",
+      "note": "Paste a raw request/response, inspect local HTML, decode URL/JWT structure. These identify clues, not prove exploitable bugs.",
+      "scripts": [
+        {
+          "file": "html_form_triage.py",
+          "description": "Local-only static HTML form and resource inventory.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "http_artifact_triage.py",
+          "description": "Offline security overview of pasted HTTP requests and responses. No network calls.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "url_cookie_decoder.py",
+          "description": "Decode a URL, cookie, JWT structure or query string OFFLINE; no signature verification.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "05_Binary_Exploitation",
+      "name": "Binary Exploitation",
+      "note": "Start with binary_triage.py. Use cyclic_pattern.py in your own local debugging challenge. No target binaries are executed by triage.",
+      "scripts": [
+        {
+          "file": "binary_triage.py",
+          "description": "Read-only triage of a local ELF binary. Never executes the challenge binary.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "crash_log_triage.py",
+          "description": "Extract common crash indicators from local GDB/core-debug text without running a binary.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "cyclic_pattern.py",
+          "description": "Generate a local de Bruijn cyclic test pattern or find a four-byte offset (CTF debugging).",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "06_Reverse_Engineering",
+      "name": "Reverse Engineering",
+      "note": "Use string_locator.py and elf_sections.py to inspect unknown local programs without running them.",
+      "scripts": [
+        {
+          "file": "elf_sections.py",
+          "description": "ELF section and symbol inventory using system binutils, without executing a target.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "string_locator.py",
+          "description": "Find ASCII-like strings and byte offsets in a local file without executing it.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "07_Mobile_Security",
+      "name": "Mobile Security",
+      "note": "Inspect APKs offline; JADX/APKTool can be installed optionally. Only run adb on your own or organizer-authorized devices.",
+      "scripts": [
+        {
+          "file": "adb_device_inventory.py",
+          "description": "List explicitly connected Android debug devices; only obtain properties with consent.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "apk_triage.py",
+          "description": "Static read-only Android APK inventory. No install, device access or execution.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "source_indicator_scan.py",
+          "description": "Review decompiled Android source for potentially sensitive code patterns without printing secret values.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "08_OSINT",
+      "name": "OSINT",
+      "note": "Use passive URL analysis and local metadata. Log references, observations and uncertainty. Do not collect private info about real people.",
+      "scripts": [
+        {
+          "file": "metadata_viewer.py",
+          "description": "Inspect metadata of a local user-supplied file. No web queries.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "osint_evidence.py",
+          "description": "Local OSINT evidence notebook: manual entries only, no scraping or live requests.",
+          "interactive": false,
+          "noargs": false
+        },
+        {
+          "file": "osint_notebook.py",
+          "description": "Interactive local-only evidence entry writer. No automated searching, requests or contact.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "url_structure.py",
+          "description": "Offline URL and domain structural triage. Does not visit URLs or query WHOIS.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "09_Vulnerability_Assessment",
+      "name": "Vulnerability Assessment",
+      "note": "Prefer nmap_report_reader.py for existing scans. recon_prompt.py performs a limited scan only after explicit target confirmation and permission.",
+      "scripts": [
+        {
+          "file": "nmap_report_reader.py",
+          "description": "Offline Nmap XML report summary; never scans a network.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "recon_prompt.py",
+          "description": "Guided front end for the tightly scoped, optional Nmap single-IP wrapper.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "tls_check.py",
+          "description": "Limited certificate and HTTPS TLS handshake check of one explicitly authorised host.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "10_Digital_Forensics",
+      "name": "Digital Forensics",
+      "note": "Work from copies of evidence. Record hashes, inspect archives without extracting them, and build a timestamp overview.",
+      "scripts": [
+        {
+          "file": "archive_inventory.py",
+          "description": "Inspect ZIP or TAR members and suspicious paths without extracting anything.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "file_timeline.py",
+          "description": "Sort local file modification times for quick forensic context (not a full timeline).",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "forensics_scan.py",
+          "description": "Read-only initial triage of a local CTF challenge file.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "hash_manifest.py",
+          "description": "Create a SHA-256 evidence inventory from files in a local directory, no uploads.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "11_Networking",
+      "name": "Networking",
+      "note": "pcap_quick.py reads an existing PCAP using tshark, without live sniffing. local_baseline.py examines only your own system.",
+      "scripts": [
+        {
+          "file": "local_baseline.py",
+          "description": "Read-only snapshot of YOUR Kali host and an optional authorised TCP port.",
+          "interactive": false,
+          "noargs": true
+        },
+        {
+          "file": "pcap_filter_helper.py",
+          "description": "Build suggested read-only tshark/Wireshark filters without launching live capture.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "pcap_quick.py",
+          "description": "Interactive front end to the bundled offline tshark PCAP summary.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "pcap_summary.py",
+          "description": "Read-only PCAP summary using local tshark. No live capture, payload export or network I/O.",
+          "interactive": false,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "12_Password_Cracking",
+      "name": "Password Cracking",
+      "note": "Local candidate/wordlist hash analysis for challenge-provided hashes; no online account guesses. Advanced KDFs require separate tools.",
+      "scripts": [
+        {
+          "file": "hash_analyzer.py",
+          "description": "Offline, interactive hash identifier and *candidate* matcher for authorised CTF labs.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "wordlist_stats.py",
+          "description": "Quick offline statistics on an authorised local wordlist; no cracking or network requests.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "13_Social_Engineering",
+      "name": "Social Engineering",
+      "note": "Only offline email artifacts and consented organizer scenarios; no phishing automation or unapproved contact.",
+      "scripts": [
+        {
+          "file": "email_triage.py",
+          "description": "Parse an offline saved email (.eml) for headers/URL indicators. No messages are sent.",
+          "interactive": true,
+          "noargs": false
+        },
+        {
+          "file": "scenario_checklist.py",
+          "description": "Generate a scoped social-engineering simulation evidence note; no contacting anyone.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "14_Lockpicking",
+      "name": "Lockpicking",
+      "note": "Physical training guide only, no digital script. Use only organizer-designated locks and tools.",
+      "scripts": []
+    },
+    {
+      "folder": "15_MATLAB_ML",
+      "name": "MATLAB / Machine Learning",
+      "note": "Light CSV dataset inspection for model work; not a replacement for MATLAB or trained ML pipelines.",
+      "scripts": [
+        {
+          "file": "csv_dataset_triage.py",
+          "description": "Profile a small local labelled CSV for an ML/network-traffic challenge. No training required.",
+          "interactive": true,
+          "noargs": false
+        }
+      ]
+    },
+    {
+      "folder": "16_Attack_Defence",
+      "name": "Attack & Defence (deferred)",
+      "note": "As requested, this stays deferred to Wednesday night and contains a plan rather than active scripts.",
+      "scripts": []
+    }
+  ]
+}

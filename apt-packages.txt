@@ -1,0 +1,4 @@
+# For an easy Kali setup use: bash setup_kali.sh --core
+# Core aptitude dependencies:
+python3 python3-pil python3-numpy file unzip git binutils ffmpeg libimage-exiftool-perl
+# Additional optional tools are installed by --extended or section install scripts.

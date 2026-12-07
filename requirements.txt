@@ -1,0 +1,3 @@
+# Optional PyPI dependencies for image work (Kali apt alternatives preferred)
+Pillow
+numpy

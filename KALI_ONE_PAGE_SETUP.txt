@@ -1,0 +1,36 @@
+SANReN 2026 TOOLKIT | KALI QUICK START
+====================================
+1. Download SANReN_2026_Universal_Interactive_Toolkit.zip to ~/Downloads
+2. Open a terminal and run:
+
+cd ~/Downloads
+sudo apt update && sudo apt install -y unzip python3 git
+unzip SANReN_2026_Universal_Interactive_Toolkit.zip
+cd SANReN_2026_Universal_Interactive_Toolkit
+bash setup_kali.sh --core
+python3 check_setup.py
+python3 run.py
+
+From the menu: pick a numbered category > pick a [PROMPTS] script.
+It asks for TEXT or FULL FILE PATH as needed. CTRL+C exits any tool.
+Run `python3 tests/smoke_test.py` to test basic helpers.
+For large specialized tools: bash setup_kali.sh --extended
+To install only one category: cd 02_Steganography && bash install.sh
+
+EXAMPLES
+--------
+python3 01_Cryptography/encoding_triage.py
+python3 01_Cryptography/xor_analyzer.py
+python3 01_Cryptography/hash_analyzer.py
+python3 02_Steganography/audio_workbench.py
+python3 02_Steganography/bmp_check_repair.py
+python3 03_API_Security/api_response_inspector.py
+
+PRIVATE GITHUB / SECOND LAPTOP
+-----------------------------
+Read GITHUB_PRIVATE_SETUP.md, which covers `gh auth login`, private
+repo creation, and READ-ONLY SSH deploy keys for a trusted VM.
+There is NO GitHub connection or automatic upload in this ZIP.
+Do not make your repo public just to download from another computer.
+
+Always check current CTF rules, especially automation and scanning scope.
