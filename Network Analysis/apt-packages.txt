@@ -1,0 +1,3 @@
+# Kali/Debian packages (install with sudo apt install -y <names>)
+python3 iproute2 nmap
+# Optional: tshark
