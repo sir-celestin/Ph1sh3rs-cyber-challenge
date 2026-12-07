@@ -1,0 +1,3 @@
+# Optional PyPI requirements; prefer apt-packages.txt on Kali.
+numpy
+Pillow
